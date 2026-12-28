@@ -1,0 +1,93 @@
+{
+  "exploratorio": true,
+  "muestra": "s2_tuning_s2026_n225.json",
+  "niveles": {
+    "n20": {
+      "a": "20261202-170319_A-min_train_s2026",
+      "b": "20261217-142432_A-min-estado-col_train_s2026",
+      "turnos": 780,
+      "tokens_a": 1742.2666666666667,
+      "tokens_b": 1184.8282051282051,
+      "bootstrap": {
+        "ratio": 0.68005,
+        "ratio_low": 0.649911,
+        "ratio_high": 0.711771,
+        "ratio_se": 0.015799,
+        "reduction_pct": 31.995,
+        "ex": {
+          "diff_pp": 2.3423,
+          "low_pp": -0.9259,
+          "high_pp": 5.7971,
+          "se_pp": 1.7322,
+          "n_dialogues": 225,
+          "level": 0.95
+        },
+        "n_dialogues": 225,
+        "level": 0.95
+      },
+      "recuerdo_pct": 98.91891891891892,
+      "procedencia_pct": 100.0,
+      "turno1_pct": 43.182069022231936,
+      "escalados_pct": 8.974358974358974,
+      "usd": 0.10572500000000001
+    },
+    "n50": {
+      "a": "20261202-164325_A-min_train_s2026",
+      "b": "20261217-145035_A-min-estado-col_train_s2026",
+      "turnos": 780,
+      "tokens_a": 4195.984615384616,
+      "tokens_b": 2191.398717948718,
+      "bootstrap": {
+        "ratio": 0.522261,
+        "ratio_low": 0.493197,
+        "ratio_high": 0.552097,
+        "ratio_se": 0.015139,
+        "reduction_pct": 47.7739,
+        "ex": {
+          "diff_pp": 0.9009,
+          "low_pp": -2.4031,
+          "high_pp": 4.3165,
+          "se_pp": 1.7234,
+          "n_dialogues": 225,
+          "level": 0.95
+        },
+        "n_dialogues": 225,
+        "level": 0.95
+      },
+      "recuerdo_pct": 98.01801801801801,
+      "procedencia_pct": 100.0,
+      "turno1_pct": 59.324129127222925,
+      "escalados_pct": 8.461538461538462,
+      "usd": 0.18399429999999978
+    },
+    "n100": {
+      "a": "20261202-175141_A-min_train_s2026",
+      "b": "20261203-234615_A-min-estado-col_train_s2026",
+      "turnos": 780,
+      "tokens_a": 8734.748717948718,
+      "tokens_b": 4120.926923076923,
+      "bootstrap": {
+        "ratio": 0.471785,
+        "ratio_low": 0.440215,
+        "ratio_high": 0.504842,
+        "ratio_se": 0.016728,
+        "reduction_pct": 52.8215,
+        "ex": {
+          "diff_pp": 1.6216,
+          "low_pp": -1.4036,
+          "high_pp": 4.7884,
+          "se_pp": 1.5629,
+          "n_dialogues": 225,
+          "level": 0.95
+        },
+        "n_dialogues": 225,
+        "level": 0.95
+      },
+      "recuerdo_pct": 97.29729729729729,
+      "procedencia_pct": 100.0,
+      "turno1_pct": 65.47976043477895,
+      "escalados_pct": 9.35897435897436,
+      "usd": 0.33434430000000026
+    }
+  }
+}

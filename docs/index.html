@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Replay a conversation: stateful-schema-agent</title>
+<meta name="description" content="One recorded Text-to-SQL conversation, question by question: tables and input tokens with and without memory.">
+<style>@font-face{font-family:"Hanken Grotesk";font-weight:400;font-display:swap;src:url("fonts/hanken-grotesk-latin-400-normal.woff2") format("woff2")}@font-face{font-family:"Hanken Grotesk";font-weight:500;font-display:swap;src:url("fonts/hanken-grotesk-latin-500-normal.woff2") format("woff2")}@font-face{font-family:"Hanken Grotesk";font-weight:600;font-display:swap;src:url("fonts/hanken-grotesk-latin-600-normal.woff2") format("woff2")}@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2")}@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2")}/* Figures of the public README and the replay page: tokens of the design system "Malva gris"
+   (artefacto/specs/002-mvp-arnes/ui/sistema-diseno/). The class .s holds the narrow variant for phones. */
+:root{--bg:#fff;--tint:#faf7fa;--grid:#efe6ee;--line:#eee8ed;--ls:#d5cad3;--ink:#1c1a1c;--mut:#766e75;--acc:#82667e;--ok:#3e6a94;--oks:#ebf1f7;--bad:#a35924;--bads:#f8eee6;--on:#fff}
+:root.dark{--bg:#131213;--tint:#1b191b;--grid:#28222a;--line:#2b272a;--ls:#463f45;--ink:#efebee;--mut:#a69da4;--acc:#cdb2c8;--ok:#93bce3;--oks:#1b2633;--bad:#e8a97e;--bads:#33241b;--on:#1a1419}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink)}
+.img{background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",sans-serif;border:1px solid var(--ls)}.img p{margin:0}
+.img h1{font:500 42px/1.05 "Hanken Grotesk",sans-serif;text-transform:uppercase;letter-spacing:-.025em;border:0;margin:0;padding:0}
+.mono{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.lab{font:500 12px/1.2 "Hanken Grotesk",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.n{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid var(--ls);font:13px "IBM Plex Mono",monospace;color:var(--acc)}
+.top{padding:30px 32px 22px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:18px 18px;border-bottom:1px solid var(--line)}
+.top p{font-size:19px;line-height:1.4;max-width:620px;margin-top:12px}
+.f{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;padding:24px 32px 18px}
+.f i{aspect-ratio:1;border:1px solid var(--ls)}.f .s{background:var(--ok);border-color:var(--ok)}.f .c2{outline:1px solid var(--acc);border-color:var(--acc);background:var(--tint)}
+.caps{position:relative;height:92px;border-top:1px solid var(--line)}
+.cap{position:absolute;inset:0;display:grid;grid-template-columns:34px 1fr auto;gap:2px 16px;align-items:center;padding:14px 32px}
+.cap .n{grid-row:1/3}.cap .q{font-size:21px;font-weight:500}.w{grid-column:2;font-size:15px;color:var(--mut)}.tk{grid-row:1/3;grid-column:3;font-size:22px;font-weight:500}.bad .w,.bad .tk{color:var(--bad)}
+.l,.lh,.tot{display:grid;grid-template-columns:34px 1fr 104px 104px 196px;gap:0 18px;align-items:center;padding:11px 28px;border-bottom:1px solid var(--line)}
+.lh{padding-top:16px;padding-bottom:12px;border-bottom:1px solid var(--ls)}.lh span:nth-child(1){grid-column:2}.lh span:nth-child(2),.lh span:nth-child(3){text-align:right}
+.l .q,.tot .q,.sz .q{font-size:17px;font-weight:500;line-height:1.3}.v{text-align:right;font-size:17px}.v b{display:block;height:3px;margin:5px 0 0 auto;background:var(--ls)}.st b{background:var(--acc)}
+.nt{font-size:13px;line-height:1.35;color:var(--mut)}.l.bad{background:var(--bads)}.bad .nt,.bad .st{color:var(--bad)}.bad .st b{background:var(--bad)}
+.tot{border-top:1px solid var(--ls);border-bottom:0;padding-top:14px;padding-bottom:14px}.tot .q{grid-column:2}.tot .v{font-size:20px;font-weight:500}.tot .nt{font:500 20px "IBM Plex Mono",monospace;color:var(--ok)}
+.tot+.tot{border-top:1px solid var(--line);background:var(--tint)}.tot+.tot .v,.tot+.tot .nt{font-size:15px;font-weight:400;color:var(--ink)}
+.sh,.sz{display:grid;grid-template-columns:200px 1fr 92px;gap:0 22px;align-items:center;padding:14px 28px;border-bottom:1px solid var(--line)}.sz:last-child{border:0}
+.sh{border-bottom:1px solid var(--ls)}.sh span:last-child{text-align:right}.sw{display:inline-block;width:10px;height:10px;background:var(--ls);margin:0 6px 0 14px}.sw.st{background:var(--acc)}
+.sz .q span{display:block;font-size:13px;font-weight:400;color:var(--mut)}.bars p{display:grid;grid-template-columns:1fr 62px;gap:12px;align-items:center;font-size:14px;line-height:1.7}.bars .mono{text-align:right}
+.bars i{display:block;height:11px;background:var(--ls)}.bars .st i{background:var(--acc)}.ch{font:500 19px "IBM Plex Mono",monospace;text-align:right;color:var(--ok)}.up .ch{color:var(--bad)}.up .st i{background:var(--bad)}
+.flow{display:grid;grid-template-columns:1fr 30px 1.3fr 30px 1.3fr 30px 1fr;padding:28px}
+.flow div{border:1px solid var(--ls);padding:14px 16px}.flow b{display:block;font-size:17px;font-weight:500;line-height:1.25}.flow span{display:block;font-size:13px;line-height:1.4;color:var(--mut);margin-top:5px}.flow .x{color:var(--bad)}
+.flow em{align-self:center;text-align:center;font-style:normal;color:var(--acc);font-size:20px}.flow .ar{grid-row:2;padding:4px 0;font-size:18px;color:var(--ok)}
+.flow .mem{grid-row:3;grid-column:1/-1;border-color:var(--ok);background:var(--oks);display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:baseline}.mem b{color:var(--ok)}.mem span{margin:0;font-size:14px;color:var(--ink)}
+.hd,.r{display:grid;grid-template-columns:34px 1fr 300px;gap:0 20px;padding:0 24px}.hd{padding-top:16px;padding-bottom:12px;border-bottom:1px solid var(--ls)}.hd span:first-child{grid-column:2}
+.r{padding-top:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}.r:last-child{border:0}.r .q{font-size:20px;font-weight:500;line-height:1.25;min-height:50px}
+.bar{height:14px;background:var(--grid);margin:8px 0 6px}.bar b{display:block;height:100%;background:var(--ls)}.bar .st{background:var(--acc)}.r .s{font-size:13px;color:var(--mut)}
+.r ul{list-style:none;padding:0;margin:0;font-size:13px;line-height:1.75}.old{color:var(--mut)}.new{color:var(--ok);font-weight:500}
+.f.all i{background:var(--ls)}
+.fig{width:832px}.fig.s{width:390px}
+.s .top{padding:22px 20px 18px}.s.img h1{font-size:28px}.sh .lab{white-space:nowrap}.s .top p{font-size:17px}
+.s .f{grid-template-columns:repeat(10,1fr);padding:18px 20px}.s .caps{height:152px}
+.s .cap{grid-template-columns:34px 1fr;align-content:center;padding:12px 20px}.s .cap .q{font-size:18px;line-height:1.25}.s .tk{grid-row:3;grid-column:2;font-size:19px}
+.s .l,.s .lh,.s .tot{grid-template-columns:1fr 1fr;gap:6px 20px;padding:14px 20px}.s .l .n,.s .lh span:nth-child(1),.s .lh span:nth-child(4){display:none}
+.s .lh span:nth-child(2),.s .lh span:nth-child(3){grid-column:auto;text-align:left}.s .l .q,.s .tot .q,.s .nt{grid-column:1/-1}.s .v{text-align:left}.s .v b{margin-left:0}.s .nt{font-size:14px}
+.s .sh{display:block;padding:14px 20px}.s .sh .lab{letter-spacing:0}.s .sh span:first-child,.s .sh span:last-child{display:none}.s .sw:first-of-type{margin-left:0}.s .sh i:first-of-type::before{content:none}
+.s .sz{grid-template-columns:1fr auto;gap:8px 16px;padding:14px 20px}.s .bars{grid-row:2;grid-column:1/-1}.s .ch{grid-row:1;grid-column:2}
+.s .flow{display:block;padding:20px}.s .flow em{display:block;padding:6px 0;line-height:1}.s .flow .ar{display:none}.s .flow .ar.end{display:block}.s .flow span{font-size:14px}.s .flow .mem{display:block}.s .mem span{margin-top:5px}
+.s .hd{display:none}.s .r{grid-template-columns:34px 1fr;gap:0 14px;padding:18px 20px}.s .r .q{font-size:18px;min-height:0}.s .r ul{grid-column:2;margin-top:8px}
+
+body{font:17px/1.5 "Hanken Grotesk",sans-serif}main{max-width:900px;margin:0 auto;padding:40px 20px 72px}
+main h1{font:500 clamp(30px,6vw,42px)/1.05 "Hanken Grotesk",sans-serif;text-transform:uppercase;letter-spacing:-.025em;margin:20px 0 12px;text-wrap:balance}
+main>p{max-width:62ch;margin:0 0 22px}a{color:var(--ok);text-underline-offset:4px}:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+#pasos{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ls)}
+#pasos button{font:inherit;font-size:16px;line-height:1.3;text-align:left;color:inherit;background:none;border:0;border-left:1px solid var(--ls);padding:12px 14px;min-height:44px;cursor:pointer}#pasos button:first-child{border-left:0}
+#pasos button:hover{background:var(--tint)}#pasos [aria-pressed=true],#pasos [aria-pressed=true]:hover{background:var(--acc);color:var(--on)}
+.f{padding:24px 0}.f i{transition:background-color .35s}
+.dos{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ls)}.dos section{padding:18px 20px}.dos section+section{border-left:1px solid var(--ls)}
+h2{font-size:17px;font-weight:500;margin:0}.dos p{margin:0}.tok{font-size:28px;font-weight:500}.bar b{transition:width .45s cubic-bezier(.16,1,.3,1)}
+.malo .tok,.malo .nota{color:var(--bad)}.malo .bar b{background:var(--bad)}
+#tablas{list-style:none;padding:0;margin:10px 0 0;font-size:14px}#tablas .state{color:var(--ok);font-weight:500}
+pre{font:15px/1.55 "IBM Plex Mono",monospace;background:var(--tint);padding:16px 18px;margin:8px 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bloque{margin-top:26px}#total{border-top:1px solid var(--ls);padding-top:14px;margin-top:22px}
+@media(max-width:640px){#pasos,.dos{grid-template-columns:1fr}#pasos button{border-left:0;border-top:1px solid var(--ls)}#pasos button:first-child{border-top:0}.dos section+section{border-left:0;border-top:1px solid var(--ls)}.f{grid-template-columns:repeat(10,1fr)}}
+@media(prefers-reduced-motion:reduce){.f i,.bar b{transition:none}}
+</style></head><body><main>
+<a href="https://github.com/angel4luu/stateful-schema-agent">stateful-schema-agent on GitHub</a>
+<h1>Replay a conversation</h1>
+<p>A recorded conversation from the CoSQL dataset, over a database enlarged to <span id="nt"></span> tables. Choose a question to see what the model had to read. The example was picked by hand, both agents answered every question correctly, and no model is called here.</p>
+<div id="pasos"></div>
+<div class="f" id="campo" role="img"></div>
+<div class="dos"><section><h2>Full schema</h2><p class="tok mono" id="ta"></p><div class="bar"><b id="ba"></b></div><p id="na"></p></section>
+<section id="con"><h2>With memory</h2><p class="tok mono" id="tb"></p><div class="bar"><b class="st" id="bb"></b></div><p class="nota" id="nb"></p><ul class="mono" id="tablas"></ul></section></div>
+<div class="bloque" id="sql"></div>
+<p id="total" aria-live="polite"></p>
+<p>Questions from CoSQL (Yu et al., 2019), CC BY-SA 4.0.</p>
+</main><script>{
+const D=[{"q": "Hello, could you find how many friends Alice has?", "a": 8264, "b": 8264, "sql": "SELECT count(T2.name) FROM Person AS T1 JOIN PersonFriend AS T3 ON T1.name = T3.name JOIN Person AS T2 ON T3.friend = T2.name WHERE T1.name = 'Alice'", "sqlA": "SELECT count(T2.name) FROM Person AS T1 JOIN PersonFriend AS T3 ON T1.name = T3.name JOIN Person AS T2 ON T3.friend = T2.name WHERE T1.name = 'Alice'", "r": "1", "nota": "No memory yet: reads all 100 tables", "malo": false, "todo": true, "total": 100, "tablas": {}}, {"q": "What is the name of Alice’s friend?", "a": 8323, "b": 538, "sql": "SELECT T2.name FROM Person AS T1 JOIN PersonFriend AS T3 ON T1.name = T3.name JOIN Person AS T2 ON T3.friend = T2.name WHERE T1.name = 'Alice'", "sqlA": "SELECT T2.name FROM Person AS T1 JOIN PersonFriend AS T3 ON T1.name = T3.name JOIN Person AS T2 ON T3.friend = T2.name WHERE T1.name = 'Alice'", "r": "Bob", "nota": "Reads 3 of 100 tables: 2 remembered, 1 candidate", "malo": false, "todo": false, "total": 100, "tablas": {"person": "state", "personfriend": "state", "allergy_1__has_allergy": "candidate"}}, {"q": "What are the names of Bob’s friends?", "a": 8333, "b": 632, "sql": "SELECT T2.name FROM Person AS T1 JOIN PersonFriend AS T3 ON T1.name = T3.name JOIN Person AS T2 ON T3.friend = T2.name WHERE T1.name = 'Bob'", "sqlA": "SELECT T2.name FROM Person AS T1 JOIN PersonFriend AS T3 ON T1.name = T3.name JOIN Person AS T2 ON T3.friend = T2.name WHERE T1.name = 'Bob'", "r": "Zach", "nota": "Reads 3 of 100 tables: 2 remembered, 1 candidate", "malo": false, "todo": false, "total": 100, "tablas": {"person": "state", "personfriend": "state", "store_1__employees": "candidate"}}, {"q": "Is Zach also a male?", "a": 8342, "b": 8955, "sql": "SELECT T1.gender FROM Person AS T1 WHERE T1.name = 'Zach'", "sqlA": "SELECT T1.gender FROM Person AS T1 WHERE T1.name = 'Zach'", "r": "male", "nota": "✗ The 3 tables were not enough: reads all 100 again", "malo": true, "todo": true, "total": 100, "tablas": {"person": "state", "personfriend": "state", "cre_doc_tracking_db__employees": "candidate"}}],$=i=>document.getElementById(i),n=v=>v.toLocaleString('en-US'),sum=(k,i)=>D.slice(0,i+1).reduce((s,t)=>s+t[k],0)
+const mq=matchMedia('(prefers-color-scheme:dark)'),tema=()=>document.documentElement.classList.toggle('dark',mq.matches);tema();mq.onchange=tema
+const mx=Math.max(...D.flatMap(t=>[t.a,t.b])),N=D[0].total,libre=[52,13,71,28]
+$('nt').textContent=N
+for(let k=0;k<N;k++)$('campo').append(document.createElement('i'))
+D.forEach((t,i)=>{const b=document.createElement('button');b.textContent=`${i+1}. ${t.q}`;b.onclick=()=>ver(i);$('pasos').append(b)})
+function bloque(titulo,sql){const h=document.createElement('h2'),p=document.createElement('pre');h.textContent=titulo;p.textContent=sql.replace(/ (FROM|JOIN|WHERE|GROUP BY|ORDER BY) /g,'\n$1 ');$('sql').append(h,p)}
+function ver(i){const t=D[i],E=Object.entries(t.tablas),rec=E.filter(e=>e[1]==='state').length;
+[...$('pasos').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+$('campo').className=t.todo?'f all':'f';$('campo').setAttribute('aria-label',t.nota)
+;[...$('campo').children].forEach((c,k)=>{c.className=t.todo?'':k>=46&&k<46+rec?'s':E.slice(rec).some((_,j)=>k===libre[i%4]+3*j)?'c2':''})
+$('ta').textContent=n(t.a)+' tokens';$('tb').textContent=n(t.b)+' tokens';$('ba').style.width=t.a/mx*100+'%';$('bb').style.width=t.b/mx*100+'%'
+$('na').textContent=`Reads all ${N} tables`;$('nb').textContent=t.nota;$('con').className=t.malo?'malo':''
+$('tablas').replaceChildren(...E.map(([k,v])=>{const l=document.createElement('li');l.textContent=`${k} (${v==='state'?'remembered':v})`;l.className=v;return l}))
+$('sql').replaceChildren();if(t.sql===t.sqlA)bloque('SQL, the same from both agents',t.sql);else{bloque('SQL with the full schema',t.sqlA);bloque('SQL with memory',t.sql)}
+const r=document.createElement('p');r.textContent='Answer: '+t.r;$('sql').append(r)
+const a=sum('a',i),b=sum('b',i),d=Math.round((1-b/a)*100);$('total').textContent=`After ${i+1} question${i?'s':''}: ${n(a)} tokens with the full schema, ${n(b)} with memory${d?`, ${d} % less`:''}.`}
+ver(1)
+}</script></body></html>

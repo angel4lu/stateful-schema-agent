@@ -1,0 +1,153 @@
+{
+  "exploratorio": true,
+  "muestra": "s2_tuning_s2026_n225.json",
+  "nivel": "n100",
+  "agente": "20261202-175141_A-min_train_s2026",
+  "tokens_agente": 8734.748717948718,
+  "variantes": {
+    "v2": {
+      "run": "20261203-234615_A-min-estado-col_train_s2026",
+      "tokens": 4120.926923076923,
+      "usd": 0.33434430000000026,
+      "recuerdo_pct": 97.29729729729729,
+      "frente_agente": {
+        "ratio": 0.471785,
+        "ratio_low": 0.440215,
+        "ratio_high": 0.504842,
+        "ratio_se": 0.016728,
+        "reduction_pct": 52.8215,
+        "ex": {
+          "diff_pp": 1.6216,
+          "low_pp": -1.4036,
+          "high_pp": 4.7884,
+          "se_pp": 1.5629,
+          "n_dialogues": 225,
+          "level": 0.95
+        },
+        "n_dialogues": 225,
+        "level": 0.95
+      },
+      "frente_v2": null
+    },
+    "sin_columnas": {
+      "run": "20261203-201715_A-min-estado-emb_train_s2026",
+      "tokens": 3995.383333333333,
+      "usd": 0.32380109999999984,
+      "recuerdo_pct": 97.29729729729729,
+      "frente_agente": {
+        "ratio": 0.457413,
+        "ratio_low": 0.426786,
+        "ratio_high": 0.489797,
+        "ratio_se": 0.016155,
+        "reduction_pct": 54.2587,
+        "ex": {
+          "diff_pp": -0.3604,
+          "low_pp": -3.1636,
+          "high_pp": 2.5736,
+          "se_pp": 1.4658,
+          "n_dialogues": 225,
+          "level": 0.95
+        },
+        "n_dialogues": 225,
+        "level": 0.95
+      },
+      "frente_v2": {
+        "ratio": 0.969535,
+        "ratio_low": 0.949309,
+        "ratio_high": 0.986989,
+        "ratio_se": 0.00957,
+        "reduction_pct": 3.0465,
+        "ex": {
+          "diff_pp": -1.982,
+          "low_pp": -4.8388,
+          "high_pp": 0.7326,
+          "se_pp": 1.448,
+          "n_dialogues": 225,
+          "level": 0.95
+        },
+        "n_dialogues": 225,
+        "level": 0.95
+      }
+    },
+    "sin_embeddings": {
+      "run": "20261217-153419_A-min-estado-col-lex_train_s2026",
+      "tokens": 4062.25641025641,
+      "usd": 0.3299332000000002,
+      "recuerdo_pct": 97.29729729729729,
+      "frente_agente": {
+        "ratio": 0.465068,
+        "ratio_low": 0.433211,
+        "ratio_high": 0.498061,
+        "ratio_se": 0.016554,
+        "reduction_pct": 53.4932,
+        "ex": {
+          "diff_pp": 2.7027,
+          "low_pp": -0.3604,
+          "high_pp": 5.8513,
+          "se_pp": 1.5793,
+          "n_dialogues": 225,
+          "level": 0.95
+        },
+        "n_dialogues": 225,
+        "level": 0.95
+      },
+      "frente_v2": {
+        "ratio": 0.985763,
+        "ratio_low": 0.946725,
+        "ratio_high": 1.021095,
+        "ratio_se": 0.018945,
+        "reduction_pct": 1.4237,
+        "ex": {
+          "diff_pp": 1.0811,
+          "low_pp": -1.7953,
+          "high_pp": 3.9148,
+          "se_pp": 1.4472,
+          "n_dialogues": 225,
+          "level": 0.95
+        },
+        "n_dialogues": 225,
+        "level": 0.95
+      }
+    },
+    "sin_esquema_completo": {
+      "run": "20261217-155502_A-min-estado-col-sub_train_s2026",
+      "tokens": 3037.401282051282,
+      "usd": 0.2488061,
+      "recuerdo_pct": 97.29729729729729,
+      "frente_agente": {
+        "ratio": 0.347738,
+        "ratio_low": 0.337794,
+        "ratio_high": 0.357848,
+        "ratio_se": 0.005113,
+        "reduction_pct": 65.2262,
+        "ex": {
+          "diff_pp": 0.9009,
+          "low_pp": -2.3899,
+          "high_pp": 4.3716,
+          "se_pp": 1.7255,
+          "n_dialogues": 225,
+          "level": 0.95
+        },
+        "n_dialogues": 225,
+        "level": 0.95
+      },
+      "frente_v2": {
+        "ratio": 0.737067,
+        "ratio_low": 0.691875,
+        "ratio_high": 0.786284,
+        "ratio_se": 0.024253,
+        "reduction_pct": 26.2933,
+        "ex": {
+          "diff_pp": -0.7207,
+          "low_pp": -2.3466,
+          "high_pp": 0.7313,
+          "se_pp": 0.7962,
+          "n_dialogues": 225,
+          "level": 0.95
+        },
+        "n_dialogues": 225,
+        "level": 0.95
+      }
+    }
+  }
+}

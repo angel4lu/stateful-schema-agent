@@ -1,0 +1,67 @@
+{
+  "exploratorio": true,
+  "muestra": "s2_tuning_s2026_n225.json",
+  "nivel": "n100",
+  "modelos": {
+    "primero": {
+      "modelo": "gemini-2.5-flash-lite",
+      "a": "20261202-175141_A-min_train_s2026",
+      "b": "20261203-234615_A-min-estado-col_train_s2026",
+      "tokens_a": 8734.748717948718,
+      "tokens_b": 4120.926923076923,
+      "ex_a": 64.32432432432432,
+      "ex_b": 65.94594594594595,
+      "usd_a": 0.6931776000000007,
+      "usd_b": 0.33434430000000026,
+      "recuerdo_pct": 97.29729729729729,
+      "escalados_pct": 9.35897435897436,
+      "bootstrap": {
+        "ratio": 0.471785,
+        "ratio_low": 0.440215,
+        "ratio_high": 0.504842,
+        "ratio_se": 0.016728,
+        "reduction_pct": 52.8215,
+        "ex": {
+          "diff_pp": 1.6216,
+          "low_pp": -1.4036,
+          "high_pp": 4.7884,
+          "se_pp": 1.5629,
+          "n_dialogues": 225,
+          "level": 0.95
+        },
+        "n_dialogues": 225,
+        "level": 0.95
+      }
+    },
+    "segundo": {
+      "modelo": "gemini-3.1-flash-lite",
+      "a": "20261217-170200_A-min_train_s2026",
+      "b": "20261217-170201_A-min-estado-col_train_s2026",
+      "tokens_a": 8479.783333333333,
+      "tokens_b": 3924.0397435897435,
+      "ex_a": 71.35135135135135,
+      "ex_b": 70.63063063063063,
+      "usd_a": 1.690522249999998,
+      "usd_b": 0.8064692500000009,
+      "recuerdo_pct": 97.47747747747748,
+      "escalados_pct": 7.435897435897436,
+      "bootstrap": {
+        "ratio": 0.462752,
+        "ratio_low": 0.428648,
+        "ratio_high": 0.497722,
+        "ratio_se": 0.017667,
+        "reduction_pct": 53.7248,
+        "ex": {
+          "diff_pp": -0.7207,
+          "low_pp": -2.9359,
+          "high_pp": 1.4815,
+          "se_pp": 1.1424,
+          "n_dialogues": 225,
+          "level": 0.95
+        },
+        "n_dialogues": 225,
+        "level": 0.95
+      }
+    }
+  }
+}
