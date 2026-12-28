@@ -22,7 +22,11 @@ def comparison_or_404(request: Request) -> Comparison:
 
 @router.get("/compare", response_class=HTMLResponse)
 def compare(request: Request):
-    c = comparison_or_404(request)
+    s = request.app.state.settings
+    try:
+        c = load_comparison(s.comparison_path, s.runs_dir, s.resultados_dir)
+    except ComparisonUnavailable:  # runs/ no se versiona: una copia nueva no tiene estos registros
+        return render(request, "comparacion_sin_registros.html", {"actual": "compare"})
     a, b = c.sides()
     fa, fb = c.sides(lambda r: r.turn >= 2)
     less, total = c.dialogues_saved()

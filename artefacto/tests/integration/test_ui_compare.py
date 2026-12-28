@@ -97,7 +97,11 @@ def test_comparacion_sin_registros_o_incoherente(pair):
     s, _, _ = pair
     text = s.comparison_path.read_text()
     s.comparison_path.write_text(text.replace('"b"', '"no-existe"'))
-    r = client_of(s).get("/compare")
+    http = client_of(s)
+    r = http.get("/compare")  # copia sin registros: el enlace del menú abre una página que lo explica
+    assert r.status_code == 200 and "no están en esta copia" in r.text and "no-existe" not in r.text
+    assert 'href="https://angel4luu.github.io/stateful-schema-agent/"' in r.text and 'aria-current="page"' in r.text
+    r = http.get("/compare/dialogues/1")
     assert r.status_code == 404 and "Faltan los registros" in r.text
     s.comparison_path.write_text(text.replace('con_estado = "b"', 'con_estado = "a"'))
     with pytest.raises(ValueError, match="compuerta"):  # veredicto de otro par de ejecuciones

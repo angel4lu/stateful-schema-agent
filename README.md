@@ -146,8 +146,8 @@ failure and tested on new conversations.
 
 - It is a snapshot of a private working repository. Commit IDs cited in the documents belong to that repository, and some
   documents name files that are not published here.
-- Datasets and full run logs are not included, so the interface starts empty and its comparison page (`/compare`) returns
-  404. Analyses that read `runs/` need you to run the evaluation first.
+- Datasets and full run logs are not included, so the interface starts empty and its comparison page (`/compare`) has
+  nothing to compare. Analyses that read `runs/` need you to run the evaluation first.
 - Detailed documentation and program messages are in Spanish.
 
 </details>

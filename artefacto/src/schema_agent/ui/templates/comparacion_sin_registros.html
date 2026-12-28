@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "componentes/titular.html" import titular %}
+{% block title %}Con y sin estado · Arnés{% endblock %}
+{% block content %}
+{% call titular("Con y sin estado") %}
+  <p>Los registros de estas ejecuciones no están en esta copia, así que no hay nada que comparar aquí.</p>
+  <p><a href="https://angel4luu.github.io/stateful-schema-agent/">Ver una conversación de ejemplo en línea ↗</a></p>
+{% endcall %}
+{% endblock %}

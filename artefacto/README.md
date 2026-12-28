@@ -177,7 +177,7 @@ una ejecución continúa aunque se cierre el navegador. Pantallas ([`contracts/u
 La página `/_componentes` (solo desarrollo) muestra cada componente del sistema de diseño con datos de ejemplo. Las
 maquetas y el sistema de diseño aprobados están en [`specs/002-mvp-arnes/ui/`](specs/002-mvp-arnes/ui/). La interfaz
 no muestra ni registra la clave del proveedor. El par de ejecuciones y la conversación de ejemplo de `/compare` se fijan en
-`config/comparacion.toml`; hacen falta sus registros en `runs/`.
+`config/comparacion.toml`; sin sus registros en `runs/`, `/compare` lo indica y enlaza la repetición en línea.
 
 ## Salidas
 
